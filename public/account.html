@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account — PressVault</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;600;700;800;900&family=Bebas+Neue&family=Playfair+Display:ital,wght@0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--g:#C9A84C;--gd:rgba(201,168,76,.2)}
+body{background:#060504;color:#fff;font-family:'Montserrat',sans-serif;min-height:100vh;display:flex;flex-direction:column}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(201,168,76,.25)}50%{box-shadow:0 0 45px rgba(201,168,76,.6)}}
+
+nav{background:rgba(6,5,4,.98);border-bottom:1px solid var(--gd);padding:0 32px;height:58px;display:flex;align-items:center;justify-content:space-between}
+.logo .lp{font-weight:800;font-size:12px;letter-spacing:5px;color:var(--g)}
+.logo .lv{font-weight:200;font-size:12px;letter-spacing:5px}
+.nav-links{display:flex;gap:20px;align-items:center}
+.nav-link{font-size:9px;letter-spacing:3px;color:rgba(255,255,255,.35);text-transform:uppercase;cursor:pointer;transition:color .2s}
+.nav-link:hover{color:var(--g)}
+.nav-link.active{color:var(--g)}
+
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+
+.auth-box{width:420px;animation:fadeUp .5s ease both}
+.auth-eyebrow{font-size:8px;font-weight:300;letter-spacing:6px;color:rgba(201,168,76,.5);text-transform:uppercase;margin-bottom:10px;text-align:center}
+.auth-title{font-family:'Playfair Display',serif;font-weight:900;font-size:36px;line-height:1.1;color:#fff;text-align:center;margin-bottom:6px}
+.auth-title em{font-style:italic;color:var(--g)}
+.auth-sub{font-size:12px;font-weight:300;color:rgba(255,255,255,.35);text-align:center;margin-bottom:28px;line-height:1.7}
+.auth-card{background:rgba(201,168,76,.04);border:1px solid var(--gd);padding:28px}
+.field{margin-bottom:14px}
+.field label{font-size:8px;letter-spacing:3px;color:rgba(201,168,76,.5);text-transform:uppercase;display:block;margin-bottom:6px;font-weight:600}
+.field input,.field select{width:100%;background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.18);color:#fff;font-family:'Montserrat',sans-serif;font-size:12px;padding:11px 14px;outline:none;transition:border-color .2s}
+.field input::placeholder{color:rgba(255,255,255,.2)}
+.field input:focus{border-color:rgba(201,168,76,.5)}
+.field select option{background:#111}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn-main{width:100%;background:var(--g);color:#000;font-weight:800;font-size:11px;letter-spacing:3px;text-transform:uppercase;padding:15px;border:none;cursor:pointer;margin-top:6px;animation:glow 3s ease infinite;transition:opacity .2s}
+.btn-main:hover{opacity:.88}
+.btn-main:disabled{opacity:.3;animation:none;cursor:not-allowed}
+.auth-toggle{text-align:center;margin-top:16px;font-size:11px;font-weight:300;color:rgba(255,255,255,.3)}
+.auth-toggle a{color:var(--g);cursor:pointer}
+.error-msg{background:rgba(255,80,80,.1);border:1px solid rgba(255,80,80,.25);color:rgba(255,100,100,.8);font-size:11px;padding:10px 14px;margin-bottom:14px;display:none}
+.success-msg{background:rgba(80,200,120,.1);border:1px solid rgba(80,200,120,.25);color:#5ec97a;font-size:11px;padding:10px 14px;margin-bottom:14px;display:none}
+
+/* DASHBOARD */
+.dash{width:100%;max-width:900px;animation:fadeUp .5s ease both}
+.dash-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.dash-title{font-family:'Playfair Display',serif;font-weight:900;font-size:32px;color:#fff}
+.dash-title em{font-style:italic;color:var(--g)}
+.dash-logout{background:transparent;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.35);font-family:'Montserrat',sans-serif;font-size:8px;letter-spacing:2px;text-transform:uppercase;padding:8px 16px;cursor:pointer;transition:all .2s}
+.dash-logout:hover{border-color:rgba(255,80,80,.4);color:rgba(255,100,100,.7)}
+.profile-card{background:rgba(201,168,76,.05);border:1px solid var(--gd);padding:20px 22px;margin-bottom:18px;display:flex;align-items:center;gap:18px}
+.avatar{width:52px;height:52px;border-radius:50%;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.35);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:var(--g);flex-shrink:0}
+.profile-info .pi-name{font-size:18px;font-weight:700;color:#fff;margin-bottom:3px}
+.profile-info .pi-email{font-size:12px;color:rgba(201,168,76,.7)}
+.profile-info .pi-niche{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:4px}
+.subs-title{font-size:9px;letter-spacing:4px;color:rgba(201,168,76,.45);text-transform:uppercase;margin-bottom:12px}
+.sub-item{background:rgba(201,168,76,.04);border:1px solid rgba(201,168,76,.12);border-left:2px solid var(--g);padding:14px 16px;margin-bottom:8px}
+.si-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.si-niche{font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--g);background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);padding:2px 8px}
+.si-date{font-size:9px;color:rgba(255,255,255,.25);letter-spacing:1px}
+.si-detail{font-size:11px;font-weight:300;color:rgba(255,255,255,.45);margin-top:6px;line-height:1.6}
+.si-outlets{font-size:10px;color:rgba(201,168,76,.5);margin-top:3px}
+.empty-subs{text-align:center;padding:40px;color:rgba(255,255,255,.2);font-size:11px;letter-spacing:2px;border:1px solid rgba(201,168,76,.1)}
+.cta-card{background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.2);padding:20px 22px;text-align:center;margin-top:18px}
+.cta-card p{font-size:12px;font-weight:300;color:rgba(255,255,255,.45);margin-bottom:14px;line-height:1.7}
+.cta-card a{display:inline-block;background:var(--g);color:#000;font-weight:800;font-size:10px;letter-spacing:3px;text-transform:uppercase;padding:13px 32px;text-decoration:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://thepressvault.com" class="logo" style="text-decoration:none"><span class="lp">PRESS</span><span class="lv">VAULT</span></a>
+  <div class="nav-links">
+    <a href="https://thepressvault.com" class="nav-link">Back to Site</a>
+    <span class="nav-link" id="nav-logout" style="display:none" onclick="logout()">Sign Out</span>
+  </div>
+</nav>
+
+<main id="mainArea">
+  <!-- Filled by JS -->
+</main>
+
+<script>
+const API = ''; // same origin
+
+function getToken(){ return localStorage.getItem('pv_token'); }
+function getUser() { try{ return JSON.parse(localStorage.getItem('pv_user')||'null'); }catch(e){return null;} }
+
+function showRegister(){
+  document.getElementById('mainArea').innerHTML = `
+    <div class="auth-box">
+      <div class="auth-eyebrow">Create your account</div>
+      <h1 class="auth-title">Join <em>PressVault</em></h1>
+      <p class="auth-sub">Track your press placements, saved publications & booking history — all in one place.</p>
+      <div class="auth-card">
+        <div class="error-msg" id="reg-err"></div>
+        <div class="success-msg" id="reg-ok"></div>
+        <div class="field-row">
+          <div class="field"><label>First & Last Name *</label><input id="reg-name" type="text" placeholder="Your name"></div>
+          <div class="field"><label>Niche</label>
+            <select id="reg-niche">
+              <option value="">Select niche</option>
+              <option>Music</option><option>Lifestyle</option><option>Business</option>
+              <option>Tech</option><option>Legal</option><option>Entertainment</option>
+              <option>E-Commerce</option><option>News</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>Email Address *</label><input id="reg-email" type="email" placeholder="you@example.com"></div>
+        <div class="field"><label>Company / Brand</label><input id="reg-company" type="text" placeholder="Your brand name"></div>
+        <div class="field"><label>Password * (min 8 chars)</label><input id="reg-pass" type="password" placeholder="Create a strong password"></div>
+        <button class="btn-main" id="reg-btn" onclick="register()">Create Account →</button>
+      </div>
+      <p class="auth-toggle">Already have an account? <a onclick="showLogin()">Sign in</a></p>
+    </div>`;
+}
+
+function showLogin(){
+  document.getElementById('mainArea').innerHTML = `
+    <div class="auth-box">
+      <div class="auth-eyebrow">Welcome back</div>
+      <h1 class="auth-title">Sign into <em>PressVault</em></h1>
+      <p class="auth-sub">Access your dashboard, press placements and booking history.</p>
+      <div class="auth-card">
+        <div class="error-msg" id="login-err"></div>
+        <div class="field"><label>Email Address</label><input id="login-email" type="email" placeholder="you@example.com"></div>
+        <div class="field"><label>Password</label><input id="login-pass" type="password" placeholder="Your password" onkeydown="if(event.key==='Enter')login()"></div>
+        <button class="btn-main" onclick="login()">Sign In →</button>
+      </div>
+      <p class="auth-toggle">New to PressVault? <a onclick="showRegister()">Create account</a></p>
+    </div>`;
+}
+
+async function register(){
+  const btn = document.getElementById('reg-btn');
+  btn.disabled = true; btn.textContent = 'Creating account…';
+  const err = document.getElementById('reg-err');
+  const ok  = document.getElementById('reg-ok');
+  err.style.display = 'none'; ok.style.display = 'none';
+  const body = {
+    name:    document.getElementById('reg-name').value.trim(),
+    email:   document.getElementById('reg-email').value.trim(),
+    password:document.getElementById('reg-pass').value,
+    company: document.getElementById('reg-company').value.trim(),
+    niche:   document.getElementById('reg-niche').value,
+  };
+  if(!body.name||!body.email||!body.password){ err.textContent='Please fill all required fields.'; err.style.display='block'; btn.disabled=false; btn.textContent='Create Account →'; return; }
+  try{
+    const r = await fetch(API+'/api/accounts/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const d = await r.json();
+    if(d.error){ err.textContent=d.error; err.style.display='block'; btn.disabled=false; btn.textContent='Create Account →'; return; }
+    ok.textContent='Account created! Signing you in…'; ok.style.display='block';
+    // auto login
+    setTimeout(()=>{ document.getElementById('login-email')?.value; showLogin(); document.getElementById('login-email').value=body.email; }, 1200);
+  }catch(e){ err.textContent='Could not connect. Please try again.'; err.style.display='block'; }
+  btn.disabled=false; btn.textContent='Create Account →';
+}
+
+async function login(){
+  const err = document.getElementById('login-err');
+  err.style.display='none';
+  const body={ email: document.getElementById('login-email').value.trim(), password: document.getElementById('login-pass').value };
+  if(!body.email||!body.password){ err.textContent='Please enter your email and password.'; err.style.display='block'; return; }
+  try{
+    const r=await fetch(API+'/api/accounts/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const d=await r.json();
+    if(d.error){ err.textContent=d.error; err.style.display='block'; return; }
+    localStorage.setItem('pv_token',d.token);
+    localStorage.setItem('pv_user',JSON.stringify(d.user));
+    showDashboard(d.user,null);
+    loadDashboardData();
+  }catch(e){ err.textContent='Could not connect. Please try again.'; err.style.display='block'; }
+}
+
+async function loadDashboardData(){
+  const token=getToken();
+  if(!token)return;
+  try{
+    const r=await fetch(API+'/api/accounts/me',{headers:{'Authorization':'Bearer '+token}});
+    const d=await r.json();
+    if(d.user) showDashboard(d.user, d.submissions||[]);
+  }catch(e){}
+}
+
+function showDashboard(user, subs){
+  document.getElementById('nav-logout').style.display='block';
+  const initials=(user.name||'?').split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  const subList = subs && subs.length
+    ? subs.map(s=>`
+        <div class="sub-item">
+          <div class="si-row">
+            <span class="si-niche">${s.niche||'—'}</span>
+            <span class="si-date">${s.created?s.created.slice(0,10):'—'}</span>
+          </div>
+          <div class="si-detail">Goal: ${s.goal||'—'} · Timeline: ${s.timeline||'—'} · Volume: ${s.volume||'—'}</div>
+          ${s.outlets?`<div class="si-outlets">${s.outlets}</div>`:''}
+        </div>`).join('')
+    : '<div class="empty-subs">No submissions yet — complete the quiz to see your press matches here</div>';
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="dash">
+      <div class="dash-header">
+        <h2 class="dash-title">Welcome back, <em>${user.name.split(' ')[0]}</em></h2>
+        <button class="dash-logout" onclick="logout()">Sign Out</button>
+      </div>
+      <div class="profile-card">
+        <div class="avatar">${initials}</div>
+        <div class="profile-info">
+          <div class="pi-name">${user.name}</div>
+          <div class="pi-email">${user.email}</div>
+          ${user.niche?`<div class="pi-niche">${user.niche}${user.company?' · '+user.company:''}</div>`:''}
+        </div>
+      </div>
+      <div class="subs-title">Your Press Submissions</div>
+      ${subList}
+      <div class="cta-card">
+        <p>Ready to get published? Book your free 15-minute discovery call — we'll find the right publications for you and handle all the writing.</p>
+        <a href="https://calendly.com/thepressvault/30min" target="_blank">Book Free Call →</a>
+      </div>
+    </div>`;
+}
+
+function logout(){
+  localStorage.removeItem('pv_token');
+  localStorage.removeItem('pv_user');
+  document.getElementById('nav-logout').style.display='none';
+  showLogin();
+}
+
+// Init
+if(getToken()){ showDashboard(getUser()||{name:'',email:''},[]);  loadDashboardData(); }
+else showLogin();
+</script>
+</body>
+</html>
